@@ -1,5 +1,4 @@
-# Tumor Detection Model
-MRI and CT Tumor Detection Deep Learning Problem -- Computer Vision
+# Brain Tumor Detection from CT and MRI (CNN from scratch)
 
 ## Overview
 
@@ -11,6 +10,8 @@ This project implements three Convolutional Neural Network (CNN) models trained 
 
 The dataset is available on [Kaggle](https://www.kaggle.com/datasets/murtozalikhon/brain-tumor-multimodal-image-ct-and-mri/data).
 All models share the same architecture and are trained independently on their respective datasets.
+
+Train/validation/test split: random, at image level. The dataset has no patient identifiers, so images from the same patient may appear in both training and test sets.
 
 ## Results
 
@@ -31,6 +32,14 @@ All models share the same architecture and are trained independently on their re
 | Pituitary | 0.83 | 0.91 | 0.87 | 94 |
 | **Overall (weighted)** | **0.83** | **0.84** | **0.83** | **662** |
 
+### Error analysis 
+![MRI multiclass confusion matrix](confusion_matrix_mri_multiclass.png)
+- **CT binary**: strong and stable performance (AUC 0.99, accuracy 95.5%), with a minimal train/validation gap throughout training. The main limitation is 26 false negatives (sensitivity 92.5%), which could be reduced by lowering the classification threshold, trading some precision for fewer missed tumors.
+
+- **MRI binary**: comparable discrimination (AUC 0.99, accuracy 95.1%) with a more balanced error distribution (18 false negatives, 19 false positives) and higher sensitivity (96%). Training is noisier because of the greater variability of the MRI dataset, but converges within 60 epochs.
+
+- **MRI multiclass**: the most challenging task (accuracy 84%, macro F1 0.80). Healthy (97%) and pituitary (91%) are recognized reliably. Glioma is the hardest class: 39% of gliomas are predicted as meningioma, the main source of error. 14% of meningiomas are predicted as healthy. In a clinical setting, these missed tumors would be the most costly errors.
+
 ## Model Architecture
 
 Each model is a sequential CNN with the following structure:
@@ -50,3 +59,8 @@ numpy
 matplotlib
 scikit-learn
 ```
+
+## Next steps
+- Longer training for the multiclass model; class weights or targeted augmentation for glioma and meningioma
+- Comparison with a pretrained backbone (transfer learning)
+- Patient-level split, if a dataset with patient IDs becomes available
