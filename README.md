@@ -34,7 +34,7 @@ Train/validation/test split: random, at image level. The dataset has no patient 
 
 ### Error analysis 
 <p align="center">
-  <img src="confusion_matrix_mri_multiclass.png" alt="MRI multiclass confusion matrix" width="450">
+  <img src="confusion_matrix_mri_multiclass1.png" alt="MRI multiclass confusion matrix" width="450">
 </p>
 - **CT binary**: strong and stable performance (AUC 0.99, accuracy 95.5%), with a minimal train/validation gap throughout training. The main limitation is 26 false negatives (sensitivity 92.5%), which could be reduced by lowering the classification threshold, trading some precision for fewer missed tumors.
 
